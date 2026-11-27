@@ -9,6 +9,18 @@ project_root = os.path.abspath(os.path.join(current_dir, ".."))
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
+# Auto-ensure labels and telemetry channels on cloud deployments
+try:
+    from download_data import download_and_extract
+    data_dir = os.path.join(project_root, "data")
+    labels_file = os.path.join(data_dir, "labeled_anomalies.csv")
+    train_dir = os.path.join(data_dir, "train")
+    if not (os.path.exists(labels_file) and os.path.exists(train_dir)):
+        with st.spinner("🛰️ Initializing NASA Telemetry dataset on cloud..."):
+            download_and_extract()
+except Exception as e:
+    pass
+
 import numpy as np
 import torch
 import streamlit as st

@@ -3,9 +3,9 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-data/
+data/train/
+data/test/
 data.zip
-models/
 output/
 .DS_Store
 Thumbs.db
