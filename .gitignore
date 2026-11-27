@@ -3,8 +3,6 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-data/train/
-data/test/
 data.zip
 output/
 .DS_Store
